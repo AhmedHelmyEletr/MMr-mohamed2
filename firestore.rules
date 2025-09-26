@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allow public read and write access to all data.
+    // WARNING: This is insecure for production applications.
+    // You should implement Firebase Authentication for a real app.
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
